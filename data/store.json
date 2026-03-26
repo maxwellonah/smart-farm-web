@@ -1,0 +1,332 @@
+{
+  "users": [
+    {
+      "id": "user-bea138882da5df83",
+      "name": "Demo Operator",
+      "farmName": "SmartFarm Demo Site",
+      "location": "Greenhouse A",
+      "email": "demo@smartfarm.app",
+      "passwordHash": "43552553e10d5f706bdb31f14c5116df$fb11f2d215416a5d7f17ab40d48032a732d6b49b344a64908572243fdd19e64a",
+      "createdAt": "2026-03-18T22:44:03.502123+00:00",
+      "lastUpdatedAt": "2026-03-19T15:12:27.883626+00:00",
+      "devices": [
+        {
+          "id": "device-0289e81f8053cd91",
+          "name": "Main Tank Level",
+          "zone": "Water Storage",
+          "type": "tank",
+          "widgetType": "gauge",
+          "hardwareId": "ESP32-TANK-01",
+          "protocol": "Wi-Fi",
+          "channel": "V1",
+          "mode": "sensor",
+          "unit": "%",
+          "min": 0.0,
+          "max": 100.0,
+          "value": 66.2,
+          "connected": true,
+          "outputState": false,
+          "connection": {
+            "transport": "MQTT",
+            "endpoint": "mqtt://broker.smartfarm.local:1883",
+            "stream": "farm/tanks/main/level",
+            "payloadPath": "level",
+            "authType": "none",
+            "authToken": "",
+            "username": "",
+            "passwordKey": "",
+            "updateInterval": 15
+          },
+          "sensorConfig": {
+            "model": "JSN-SR04T",
+            "dataPin": "",
+            "triggerPin": "GPIO5",
+            "echoPin": "GPIO18"
+          },
+          "calibration": {
+            "tankHeight": 180.0,
+            "emptyDistance": 160.0,
+            "fullDistance": 20.0,
+            "offset": 0.0
+          },
+          "integrationNote": "Controller should publish computed water level for the tank widget.",
+          "updatedAt": "2026-03-19T15:12:27.883626+00:00"
+        },
+        {
+          "id": "device-330d405e91229d9f",
+          "name": "Field 4 Soil Moisture",
+          "zone": "North Bed",
+          "type": "soil",
+          "widgetType": "indicator",
+          "hardwareId": "LORA-SOIL-04",
+          "protocol": "LoRa",
+          "channel": "V2",
+          "mode": "sensor",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "value": 41.0,
+          "connected": true,
+          "outputState": false,
+          "connection": {
+            "transport": "MQTT",
+            "endpoint": "mqtt://broker.smartfarm.local:1883",
+            "stream": "farm/beds/north/moisture",
+            "payloadPath": "moisture",
+            "authType": "none",
+            "authToken": "",
+            "username": "",
+            "passwordKey": "",
+            "updateInterval": 20
+          },
+          "sensorConfig": {
+            "model": "Capacitive Soil Sensor v1.2",
+            "dataPin": "GPIO34",
+            "triggerPin": "",
+            "echoPin": ""
+          },
+          "calibration": {
+            "tankHeight": 0.0,
+            "emptyDistance": 0.0,
+            "fullDistance": 0.0,
+            "offset": 0.0
+          },
+          "integrationNote": "Send normalized moisture percentage from the ADC reader.",
+          "updatedAt": "2026-03-18T22:44:03.815280+00:00"
+        },
+        {
+          "id": "device-d9ecefe045a0ebf4",
+          "name": "Nutrient pH",
+          "zone": "Mixing Bay",
+          "type": "ph",
+          "widgetType": "gauge",
+          "hardwareId": "PH-MIX-02",
+          "protocol": "Wi-Fi",
+          "channel": "V3",
+          "mode": "sensor",
+          "unit": "pH",
+          "min": 0,
+          "max": 14,
+          "value": 6.4,
+          "connected": true,
+          "outputState": false,
+          "connection": {
+            "transport": "MQTT",
+            "endpoint": "mqtt://broker.smartfarm.local:1883",
+            "stream": "farm/nutrients/ph",
+            "payloadPath": "ph",
+            "authType": "none",
+            "authToken": "",
+            "username": "",
+            "passwordKey": "",
+            "updateInterval": 30
+          },
+          "sensorConfig": {
+            "model": "Analog pH Probe",
+            "dataPin": "GPIO35",
+            "triggerPin": "",
+            "echoPin": ""
+          },
+          "calibration": {
+            "tankHeight": 0.0,
+            "emptyDistance": 0.0,
+            "fullDistance": 0.0,
+            "offset": 0.0
+          },
+          "integrationNote": "Apply probe calibration in firmware before publishing pH.",
+          "updatedAt": "2026-03-18T22:44:03.815280+00:00"
+        },
+        {
+          "id": "device-264b331ef7bb311c",
+          "name": "Irrigation Pump A",
+          "zone": "Pump House",
+          "type": "pump",
+          "widgetType": "toggle",
+          "hardwareId": "PUMP-A-01",
+          "protocol": "Wi-Fi",
+          "channel": "V4",
+          "mode": "actuator",
+          "unit": "L/min",
+          "min": 0,
+          "max": 80,
+          "value": 0,
+          "connected": true,
+          "outputState": false,
+          "connection": {
+            "transport": "MQTT",
+            "endpoint": "mqtt://broker.smartfarm.local:1883",
+            "stream": "farm/pumps/main/state",
+            "payloadPath": "state",
+            "authType": "none",
+            "authToken": "",
+            "username": "",
+            "passwordKey": "",
+            "updateInterval": 5
+          },
+          "sensorConfig": {
+            "model": "Relay Module",
+            "dataPin": "GPIO26",
+            "triggerPin": "",
+            "echoPin": ""
+          },
+          "calibration": {
+            "tankHeight": 0.0,
+            "emptyDistance": 0.0,
+            "fullDistance": 0.0,
+            "offset": 0.0
+          },
+          "integrationNote": "Publish actuator state and optional flow feedback from the pump controller.",
+          "updatedAt": "2026-03-18T22:44:03.815280+00:00"
+        },
+        {
+          "id": "device-f793d42505ad5567",
+          "name": "Valve Line 1",
+          "zone": "Zone A",
+          "type": "valve",
+          "widgetType": "toggle",
+          "hardwareId": "VALVE-A-01",
+          "protocol": "Zigbee",
+          "channel": "V5",
+          "mode": "actuator",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "value": 100,
+          "connected": true,
+          "outputState": true,
+          "connection": {
+            "transport": "MQTT",
+            "endpoint": "mqtt://broker.smartfarm.local:1883",
+            "stream": "farm/valves/line1/state",
+            "payloadPath": "state",
+            "authType": "none",
+            "authToken": "",
+            "username": "",
+            "passwordKey": "",
+            "updateInterval": 5
+          },
+          "sensorConfig": {
+            "model": "Solenoid Driver",
+            "dataPin": "GPIO27",
+            "triggerPin": "",
+            "echoPin": ""
+          },
+          "calibration": {
+            "tankHeight": 0.0,
+            "emptyDistance": 0.0,
+            "fullDistance": 0.0,
+            "offset": 0.0
+          },
+          "integrationNote": "Publish open or closed state and any fault flag from the driver.",
+          "updatedAt": "2026-03-18T22:44:03.815280+00:00"
+        },
+        {
+          "id": "device-ef4511c261b3353c",
+          "name": "Fertigation Mixer",
+          "zone": "Blend Station",
+          "type": "hybrid",
+          "widgetType": "combo",
+          "hardwareId": "MIX-CTRL-01",
+          "protocol": "GSM",
+          "channel": "V6",
+          "mode": "hybrid",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "value": 62.0,
+          "connected": false,
+          "outputState": false,
+          "connection": {
+            "transport": "MQTT",
+            "endpoint": "mqtt://broker.smartfarm.local:1883",
+            "stream": "farm/fertigation/mixer",
+            "payloadPath": "mixLevel",
+            "authType": "none",
+            "authToken": "",
+            "username": "",
+            "passwordKey": "",
+            "updateInterval": 10
+          },
+          "sensorConfig": {
+            "model": "Flow + Relay Controller",
+            "dataPin": "GPIO32",
+            "triggerPin": "",
+            "echoPin": ""
+          },
+          "calibration": {
+            "tankHeight": 0.0,
+            "emptyDistance": 0.0,
+            "fullDistance": 0.0,
+            "offset": 0.0
+          },
+          "integrationNote": "Publish both sensor feedback and command acknowledgement from the mixer node.",
+          "updatedAt": "2026-03-18T22:44:03.815280+00:00"
+        }
+      ]
+    },
+    {
+      "id": "user-c87b2964634fe511",
+      "name": "Backend User",
+      "farmName": "Backend Farm",
+      "location": "Controller Bay",
+      "email": "backend-1773874134572@example.com",
+      "passwordHash": "d457848d0e674e1081981824bfe54289$744ccdc1689f1b0a43cf7ee8f19ab354f38b03c18f15f30d13bcf1162bd84a49",
+      "createdAt": "2026-03-18T22:48:54.898731+00:00",
+      "lastUpdatedAt": "2026-03-18T22:48:58.639946+00:00",
+      "devices": [
+        {
+          "id": "device-45868aaf46d446b0",
+          "name": "Backend Tank Sensor",
+          "zone": "Reservoir B",
+          "type": "tank",
+          "widgetType": "gauge",
+          "hardwareId": "ESP32-BACKEND-01",
+          "protocol": "Wi-Fi",
+          "channel": "GPIO5/GPIO18",
+          "mode": "sensor",
+          "unit": "%",
+          "min": 0.0,
+          "max": 100.0,
+          "value": 74.45924082576718,
+          "connected": true,
+          "outputState": false,
+          "connection": {
+            "transport": "MQTT",
+            "endpoint": "mqtt://127.0.0.1:1883",
+            "stream": "farm/backend/tank/level",
+            "payloadPath": "level",
+            "authType": "none",
+            "authToken": "",
+            "username": "",
+            "passwordKey": "",
+            "updateInterval": 15
+          },
+          "sensorConfig": {
+            "model": "JSN-SR04T",
+            "dataPin": "",
+            "triggerPin": "GPIO5",
+            "echoPin": "GPIO18"
+          },
+          "calibration": {
+            "tankHeight": 180.0,
+            "emptyDistance": 160.0,
+            "fullDistance": 20.0,
+            "offset": 0.0
+          },
+          "integrationNote": "Controller should publish computed water level for the tank widget.",
+          "updatedAt": "2026-03-18T22:48:58.639946+00:00"
+        }
+      ]
+    }
+  ],
+  "sessions": {
+    "bp0aCCCZcaL7FhKkBBOc3VzuNkyuV4AiZ0CWEfO76Zw": {
+      "userId": "user-c87b2964634fe511",
+      "createdAt": "2026-03-18T22:48:54.898731+00:00"
+    },
+    "DLzm0VxXv7Qzfh49tnPZClzxRkgF1XaPlJbOEpQE4KU": {
+      "userId": "user-bea138882da5df83",
+      "createdAt": "2026-03-19T15:12:27.263812+00:00"
+    }
+  }
+}

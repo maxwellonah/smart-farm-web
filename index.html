@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFarm Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <section class="auth-shell" id="authView">
+      <div class="auth-hero surface">
+        <div class="brand-mark">SmartFarm Cloud</div>
+        <p class="eyebrow">Farm operations dashboard</p>
+        <h1>Monitor sensors, switch irrigation lines, and organize every field device from one web interface.</h1>
+        <p class="hero-copy">
+          This prototype gives each user a personal dashboard with live-style widgets for water tanks,
+          solenoid valves, soil moisture probes, pH sensors, and custom devices.
+        </p>
+        <div class="preview-grid">
+          <article class="preview-card">
+            <span class="preview-kicker">Tank level</span>
+            <strong>78%</strong>
+            <p>Gauge widget with threshold styling.</p>
+          </article>
+          <article class="preview-card">
+            <span class="preview-kicker">Valve control</span>
+            <strong>OPEN</strong>
+            <p>One-tap remote switching for solenoid valves.</p>
+          </article>
+          <article class="preview-card">
+            <span class="preview-kicker">Soil health</span>
+            <strong>41%</strong>
+            <p>Indicator cards for moisture and nutrient status.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="auth-card surface">
+        <div class="auth-switch" role="tablist" aria-label="Authentication views">
+          <button class="switch-button active" id="loginTab" data-auth-view="login" type="button">Log In</button>
+          <button class="switch-button" id="signupTab" data-auth-view="signup" type="button">Sign Up</button>
+        </div>
+
+        <form class="auth-form" id="loginForm">
+          <div class="form-row">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" placeholder="farmer@smartfarm.app" required>
+          </div>
+          <div class="form-row">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" placeholder="Enter your password" required>
+          </div>
+          <button class="primary-button" type="submit">Access Dashboard</button>
+        </form>
+
+        <form class="auth-form hidden" id="signupForm">
+          <div class="form-row">
+            <label for="signupName">Full name</label>
+            <input id="signupName" name="name" type="text" placeholder="Farm operator" required>
+          </div>
+          <div class="form-row">
+            <label for="signupFarmName">Farm name</label>
+            <input id="signupFarmName" name="farmName" type="text" placeholder="North Field Cluster" required>
+          </div>
+          <div class="form-row two-up">
+            <div>
+              <label for="signupEmail">Email</label>
+              <input id="signupEmail" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+              <label for="signupLocation">Location</label>
+              <input id="signupLocation" name="location" type="text" placeholder="Greenhouse A" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="signupPassword">Password</label>
+            <input id="signupPassword" name="password" type="password" minlength="6" placeholder="At least 6 characters" required>
+          </div>
+          <button class="primary-button" type="submit">Create Account</button>
+        </form>
+
+        <p class="auth-hint">Demo account: <strong>demo@smartfarm.app</strong> / <strong>demo1234</strong></p>
+        <p class="auth-message" id="authMessage" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="workspace hidden" id="workspace">
+      <aside class="sidebar surface">
+        <div>
+          <div class="sidebar-brand">
+            <div class="brand-orb"></div>
+            <div>
+              <p class="eyebrow">SmartFarm</p>
+              <h2>Control Hub</h2>
+            </div>
+          </div>
+
+          <nav class="side-nav" aria-label="Primary">
+            <button class="nav-button active" data-section-target="dashboard" type="button">Dashboard</button>
+            <button class="nav-button" data-section-target="settings" type="button">Settings</button>
+          </nav>
+
+          <section class="sidebar-block">
+            <p class="eyebrow">Current status</p>
+            <div class="mini-stat">
+              <span>Mode</span>
+              <strong id="modeStatus">Automation ready</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Devices online</span>
+              <strong id="onlineCount">0</strong>
+            </div>
+          </section>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="account-chip">
+            <strong id="accountName">Farm Operator</strong>
+            <span id="accountEmail">demo@smartfarm.app</span>
+          </div>
+          <button class="secondary-button full-width" id="logoutButton" type="button">Log Out</button>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar surface">
+          <div>
+            <p class="eyebrow">Live workspace</p>
+            <h2 id="welcomeHeading">Farm dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <div class="sync-panel">
+              <span>Last activity</span>
+              <strong id="lastActivity">Waiting for data</strong>
+            </div>
+            <button class="secondary-button" id="simulationToggleButton" type="button">Start Simulator</button>
+          </div>
+        </header>
+
+        <section class="section-panel" data-section="dashboard">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h3>Device dashboard</h3>
+            </div>
+            <button class="secondary-button" id="resetDevicesButton" type="button">Reload Sample Devices</button>
+          </div>
+
+          <div class="summary-grid" id="summaryGrid"></div>
+
+          <div class="dashboard-layout">
+            <div class="device-grid" id="deviceGrid"></div>
+            <aside class="insight-panel surface">
+              <div class="section-head compact">
+                <div>
+                  <p class="eyebrow">Attention</p>
+                  <h3>Alerts & hints</h3>
+                </div>
+              </div>
+              <div class="insight-list" id="insightList"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section-panel hidden" data-section="settings">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Configuration</p>
+              <h3>Account & devices</h3>
+            </div>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-column">
+              <article class="settings-card surface">
+                <p class="eyebrow">Account</p>
+                <h3 id="farmNameHeading">Farm profile</h3>
+                <form id="profileForm" class="device-form">
+                  <div class="form-row">
+                    <label for="profileName">Full name</label>
+                    <input id="profileName" name="name" type="text" placeholder="Farm operator" required>
+                  </div>
+                  <div class="form-row">
+                    <label for="profileFarmName">Farm name</label>
+                    <input id="profileFarmName" name="farmName" type="text" placeholder="North Field Cluster" required>
+                  </div>
+                  <div class="form-row two-up">
+                    <div>
+                      <label for="profileLocation">Location</label>
+                      <input id="profileLocation" name="location" type="text" placeholder="Greenhouse A" required>
+                    </div>
+                    <div>
+                      <label for="profileEmail">Email</label>
+                      <input id="profileEmail" name="email" type="email" placeholder="farmer@smartfarm.app" required>
+                    </div>
+                  </div>
+                  <button class="primary-button" type="submit">Save Profile</button>
+                </form>
+              </article>
+
+              <article class="settings-card surface">
+                <p class="eyebrow">Add device</p>
+                <h3>Register a new widget</h3>
+                <form id="deviceForm" class="device-form">
+                  <div class="form-row">
+                    <label for="deviceName">Device name</label>
+                    <input id="deviceName" name="name" type="text" placeholder="Tank 2 level sensor" required>
+                  </div>
+                  <div class="form-row">
+                    <label for="deviceZone">Zone / location</label>
+                    <input id="deviceZone" name="zone" type="text" placeholder="Irrigation Bay 2" required>
+                  </div>
+                  <div class="form-row two-up">
+                    <div>
+                      <label for="deviceType">Device type</label>
+                      <select id="deviceType" name="type"></select>
+                    </div>
+                    <div>
+                      <label for="widgetType">Widget type</label>
+                      <select id="widgetType" name="widgetType">
+                        <option value="gauge">Gauge</option>
+                        <option value="indicator">Indicator</option>
+                        <option value="toggle">Button</option>
+                        <option value="combo">Gauge + Button</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row two-up">
+                    <div>
+                      <label for="deviceHardwareId">Device ID</label>
+                      <input id="deviceHardwareId" name="hardwareId" type="text" placeholder="ESP32-TANK-01" required>
+                    </div>
+                    <div>
+                      <label for="deviceProtocol">Protocol</label>
+                      <select id="deviceProtocol" name="protocol">
+                        <option value="Wi-Fi">Wi-Fi</option>
+                        <option value="LoRa">LoRa</option>
+                        <option value="Zigbee">Zigbee</option>
+                        <option value="GSM">GSM</option>
+                        <option value="Bluetooth">Bluetooth</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row two-up">
+                    <div>
+                      <label for="deviceChannel">Datastream / pin</label>
+                      <input id="deviceChannel" name="channel" type="text" placeholder="V1 / GPIO12" required>
+                    </div>
+                    <div>
+                      <label for="deviceMode">Mode</label>
+                      <select id="deviceMode" name="mode">
+                        <option value="sensor">Sensor</option>
+                        <option value="actuator">Actuator</option>
+                        <option value="hybrid">Hybrid</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row three-up">
+                    <div>
+                      <label for="deviceUnit">Unit</label>
+                      <input id="deviceUnit" name="unit" type="text" placeholder="%" required>
+                    </div>
+                    <div>
+                      <label for="deviceMin">Minimum</label>
+                      <input id="deviceMin" name="min" type="number" step="0.1" required>
+                    </div>
+                    <div>
+                      <label for="deviceMax">Maximum</label>
+                      <input id="deviceMax" name="max" type="number" step="0.1" required>
+                    </div>
+                  </div>
+                  <div class="form-row two-up">
+                    <div>
+                      <label for="deviceValue">Current value</label>
+                      <input id="deviceValue" name="value" type="number" step="0.1" required>
+                    </div>
+                    <div>
+                      <label for="deviceStatus">Connection</label>
+                      <select id="deviceStatus" name="connected">
+                        <option value="true">Online</option>
+                        <option value="false">Offline</option>
+                      </select>
+                    </div>
+                  </div>
+                  <details class="advanced-device-block" open>
+                    <summary>Advanced connection & sensor mapping</summary>
+                    <p class="advanced-copy">
+                      Capture the transport, stream/topic, auth, ESP32 pin mapping, and calibration values
+                      needed to link real hardware later.
+                    </p>
+                    <div class="form-row three-up">
+                      <div>
+                        <label for="deviceTransport">Transport</label>
+                        <select id="deviceTransport" name="transport">
+                          <option value="MQTT">MQTT</option>
+                          <option value="HTTP">HTTP</option>
+                          <option value="WebSocket">WebSocket</option>
+                          <option value="Blynk">Blynk</option>
+                          <option value="Firebase">Firebase</option>
+                          <option value="Custom">Custom</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="deviceEndpoint">Endpoint / broker URL</label>
+                        <input id="deviceEndpoint" name="endpoint" type="text" placeholder="mqtt://broker.smartfarm.local:1883">
+                      </div>
+                      <div>
+                        <label for="deviceStream">Stream / topic / path</label>
+                        <input id="deviceStream" name="stream" type="text" placeholder="farm/tanks/main/level" required>
+                      </div>
+                    </div>
+                    <div class="form-row three-up">
+                      <div>
+                        <label for="devicePayloadPath">Payload field</label>
+                        <input id="devicePayloadPath" name="payloadPath" type="text" placeholder="level" required>
+                      </div>
+                      <div>
+                        <label for="deviceAuthType">Auth mode</label>
+                        <select id="deviceAuthType" name="authType">
+                          <option value="none">None</option>
+                          <option value="token">Token</option>
+                          <option value="userpass">User + Password</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="deviceUpdateInterval">Update interval (sec)</label>
+                        <input id="deviceUpdateInterval" name="updateInterval" type="number" min="1" step="1" placeholder="15" required>
+                      </div>
+                    </div>
+                    <div class="form-row three-up">
+                      <div>
+                        <label for="deviceAuthToken">Token / API key</label>
+                        <input id="deviceAuthToken" name="authToken" type="text" placeholder="device-token">
+                      </div>
+                      <div>
+                        <label for="deviceUsername">Username</label>
+                        <input id="deviceUsername" name="username" type="text" placeholder="mqtt-user">
+                      </div>
+                      <div>
+                        <label for="devicePassword">Password</label>
+                        <input id="devicePassword" name="passwordKey" type="password" placeholder="secret">
+                      </div>
+                    </div>
+                    <div class="form-row three-up">
+                      <div>
+                        <label for="deviceSensorModel">Sensor model</label>
+                        <input id="deviceSensorModel" name="sensorModel" type="text" placeholder="JSN-SR04T">
+                      </div>
+                      <div>
+                        <label for="deviceDataPin">Data / analog pin</label>
+                        <input id="deviceDataPin" name="dataPin" type="text" placeholder="GPIO34">
+                      </div>
+                      <div>
+                        <label for="deviceTriggerPin">Trigger pin</label>
+                        <input id="deviceTriggerPin" name="triggerPin" type="text" placeholder="GPIO5">
+                      </div>
+                    </div>
+                    <div class="form-row three-up">
+                      <div>
+                        <label for="deviceEchoPin">Echo pin</label>
+                        <input id="deviceEchoPin" name="echoPin" type="text" placeholder="GPIO18">
+                      </div>
+                      <div>
+                        <label for="deviceTankHeight">Tank height</label>
+                        <input id="deviceTankHeight" name="tankHeight" type="number" step="0.1" placeholder="180">
+                      </div>
+                      <div>
+                        <label for="deviceOffset">Offset</label>
+                        <input id="deviceOffset" name="offset" type="number" step="0.1" placeholder="0">
+                      </div>
+                    </div>
+                    <div class="form-row three-up">
+                      <div>
+                        <label for="deviceEmptyDistance">Empty distance</label>
+                        <input id="deviceEmptyDistance" name="emptyDistance" type="number" step="0.1" placeholder="160">
+                      </div>
+                      <div>
+                        <label for="deviceFullDistance">Full distance</label>
+                        <input id="deviceFullDistance" name="fullDistance" type="number" step="0.1" placeholder="20">
+                      </div>
+                      <div>
+                        <label for="deviceTransportNotes">Integration note</label>
+                        <input id="deviceTransportNotes" name="integrationNote" type="text" placeholder="Publish every 15 seconds from tank controller">
+                      </div>
+                    </div>
+                  </details>
+                  <button class="primary-button" type="submit">Add Device</button>
+                </form>
+              </article>
+
+              <article class="settings-card surface">
+                <p class="eyebrow">Simulation</p>
+                <h3>Live data controls</h3>
+                <div class="info-stack">
+                  <div>
+                    <span>Status</span>
+                    <strong id="simulationStatus">Paused</strong>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="simulationInterval">Update speed</label>
+                  <select id="simulationInterval">
+                    <option value="1500">Fast - 1.5s</option>
+                    <option value="3000" selected>Normal - 3s</option>
+                    <option value="5000">Slow - 5s</option>
+                  </select>
+                </div>
+                <div class="registry-actions">
+                  <button class="secondary-button" id="exportConfigButton" type="button">Export Config</button>
+                  <button class="secondary-button alt" id="importConfigButton" type="button">Import Config</button>
+                </div>
+                <input id="importConfigInput" type="file" accept="application/json" class="hidden">
+              </article>
+            </div>
+
+            <div class="settings-column wide">
+              <article class="settings-card surface">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">Registry</p>
+                    <h3>Managed devices</h3>
+                  </div>
+                </div>
+                <div class="registry-list" id="deviceRegistry"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
